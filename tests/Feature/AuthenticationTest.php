@@ -13,7 +13,12 @@ class AuthenticationTest extends TestCase
 
     public function test_login_screen_can_be_rendered(): void
     {
-        $this->get('/login')->assertOk();
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('data-password-toggle', false)
+            ->assertSee('aria-label="Show password"', false)
+            ->assertSee('aria-pressed="false"', false)
+            ->assertSee('aria-controls="password"', false);
     }
 
     public function test_public_registration_route_is_disabled(): void

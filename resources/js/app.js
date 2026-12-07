@@ -4,6 +4,8 @@
  * 1. Toggle the sidebar on small screens.
  * 2. Open/close the account dropdown in the top bar.
  * 3. Allow flash messages to be dismissed, and fade success messages out.
+ * 4. Confirm destructive form submissions.
+ * 5. Toggle password field visibility cleanly and accessibly.
  */
 document.addEventListener('DOMContentLoaded', () => {
     const shell = document.querySelector('[data-app-shell]');
@@ -65,6 +67,37 @@ document.addEventListener('DOMContentLoaded', () => {
         form.addEventListener('submit', (event) => {
             if (!window.confirm(form.getAttribute('data-confirm'))) {
                 event.preventDefault();
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-password-field]').forEach((field) => {
+        const input = field.querySelector('input');
+        const toggle = field.querySelector('[data-password-toggle]');
+        const showIcon = toggle?.querySelector('[data-icon-show]');
+        const hideIcon = toggle?.querySelector('[data-icon-hide]');
+        const srLabel = toggle?.querySelector('[data-password-toggle-label]');
+
+        if (!input || !toggle) {
+            return;
+        }
+
+        toggle.addEventListener('click', () => {
+            const reveal = input.type === 'password';
+            const label = reveal ? 'Hide password' : 'Show password';
+
+            input.type = reveal ? 'text' : 'password';
+            toggle.setAttribute('aria-pressed', String(reveal));
+            toggle.setAttribute('aria-label', label);
+
+            if (srLabel) {
+                srLabel.textContent = label;
+            }
+            if (showIcon) {
+                showIcon.toggleAttribute('hidden', reveal);
+            }
+            if (hideIcon) {
+                hideIcon.toggleAttribute('hidden', !reveal);
             }
         });
     });

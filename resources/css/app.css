@@ -915,6 +915,48 @@ input[type='file'].form-control {
     padding: 9px 12px;
 }
 
+.password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field .form-control {
+    padding-right: 46px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--grey-500);
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.password-toggle:hover {
+    background: var(--grey-100);
+    color: var(--navy-800);
+}
+
+.password-toggle:focus-visible {
+    outline: none;
+    color: var(--navy-800);
+    box-shadow: 0 0 0 3px var(--blue-100);
+}
+
+.password-toggle [hidden] {
+    display: none;
+}
+
 .form-error {
     margin-top: 6px;
     font-size: 13px;
