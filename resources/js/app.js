@@ -60,4 +60,12 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(remove, 5000);
         }
     });
+
+    document.querySelectorAll('form[data-confirm]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            if (!window.confirm(form.getAttribute('data-confirm'))) {
+                event.preventDefault();
+            }
+        });
+    });
 });

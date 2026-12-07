@@ -45,7 +45,7 @@
                     <h2>Contact Information</h2>
                 </div>
                 <div class="card-body">
-                    <form method="POST" action="{{ route('user-profile-information.update') }}">
+                    <form method="POST" action="{{ route('user-profile-information.update') }}" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -81,19 +81,43 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="phone" class="form-label">Phone number</label>
-                            <input
-                                id="phone"
-                                type="text"
-                                name="phone"
-                                value="{{ old('phone', $user->phone) }}"
-                                class="form-control @error('phone', 'updateProfileInformation') is-invalid @enderror"
-                                placeholder="+44 7700 900123"
-                            >
-                            @error('phone', 'updateProfileInformation')
-                                <div class="form-error">{{ $message }}</div>
-                            @enderror
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone number</label>
+                                <input
+                                    id="phone"
+                                    type="text"
+                                    name="phone"
+                                    value="{{ old('phone', $user->phone) }}"
+                                    class="form-control @error('phone', 'updateProfileInformation') is-invalid @enderror"
+                                    placeholder="+44 7700 900123"
+                                >
+                                @error('phone', 'updateProfileInformation')
+                                    <div class="form-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label for="photo" class="form-label">Profile photograph (optional)</label>
+                                <input
+                                    id="photo"
+                                    type="file"
+                                    name="photo"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    class="form-control @error('photo', 'updateProfileInformation') is-invalid @enderror"
+                                >
+                                <div class="form-hint">JPG, PNG or WebP up to 2 MB.</div>
+                                @error('photo', 'updateProfileInformation')
+                                    <div class="form-error">{{ $message }}</div>
+                                @enderror
+
+                                @if ($user->profile_photo_path)
+                                    <label class="checkbox" style="margin-top: 8px;">
+                                        <input type="checkbox" name="remove_photo" value="1">
+                                        <span>Remove current photograph</span>
+                                    </label>
+                                @endif
+                            </div>
                         </div>
 
                         <div class="form-actions">

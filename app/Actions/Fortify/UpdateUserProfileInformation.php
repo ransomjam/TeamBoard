@@ -3,21 +3,23 @@
 namespace App\Actions\Fortify;
 
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\UpdatesUserProfileInformation;
 
 /**
- * Lets an employee update their own contact details from "My Profile".
- * Department, job title and role are managed by administrators only.
+ * Lets an employee update their own contact details and profile photograph
+ * from "My Profile". Department, job title and role are managed by administrators.
  */
 class UpdateUserProfileInformation implements UpdatesUserProfileInformation
 {
     /**
      * Validate and update the given user's profile information.
      *
-     * @param  array<string, string>  $input
+     * @param  array<string, mixed>  $input
      *
      * @throws ValidationException
      */
@@ -33,12 +35,29 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 Rule::unique('users')->ignore($user->id),
             ],
             'phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+()\-\s]+$/'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_photo' => ['nullable', 'boolean'],
         ])->validateWithBag('updateProfileInformation');
+
+        $photoPath = $user->profile_photo_path;
+
+        if (! empty($input['remove_photo']) && $photoPath !== null) {
+            Storage::disk('public')->delete($photoPath);
+            $photoPath = null;
+        }
+
+        if (isset($input['photo']) && $input['photo'] instanceof UploadedFile) {
+            if ($photoPath !== null) {
+                Storage::disk('public')->delete($photoPath);
+            }
+            $photoPath = $input['photo']->store('profile-photos', 'public');
+        }
 
         $user->forceFill([
             'name' => $input['name'],
             'email' => $input['email'],
             'phone' => $input['phone'] ?? null,
+            'profile_photo_path' => $photoPath,
         ])->save();
     }
 }

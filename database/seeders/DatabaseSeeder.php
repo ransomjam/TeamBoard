@@ -22,6 +22,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             DepartmentSeeder::class,
             UserSeeder::class,
+            NoticeSeeder::class,
+            DocumentSeeder::class,
         ]);
     }
 }
