@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Demonstration Account Password
+    |--------------------------------------------------------------------------
+    |
+    | Password given to the seeded development accounts. It is read from the
+    | environment so that no credentials are stored in application code.
+    |
+    */
+
+    'demo_password' => env('DEMO_USER_PASSWORD'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
