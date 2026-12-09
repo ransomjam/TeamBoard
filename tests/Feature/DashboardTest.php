@@ -53,6 +53,19 @@ class DashboardTest extends TestCase
         $this->actingAs($admin)
             ->get('/dashboard')
             ->assertOk()
-            ->assertSee('Administration');
+            ->assertSee('Administration')
+            ->assertSee(route('admin.dashboard'), false);
+    }
+
+    public function test_dashboard_quick_navigation_links_to_upload_document(): void
+    {
+        $employee = User::factory()->create();
+
+        $this->actingAs($employee)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Upload Document')
+            ->assertSee(route('documents.create'), false)
+            ->assertDontSee(route('admin.dashboard'), false);
     }
 }
