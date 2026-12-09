@@ -49,13 +49,22 @@
         </div>
     </form>
 
+    @php
+        $hasFilters = $filters['search'] !== '' || $filters['category'] !== '';
+    @endphp
+
     @if ($documents->isEmpty())
         <div class="card empty-state">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
             </svg>
-            <strong>No documents found</strong>
-            <span>Try adjusting your search or upload the first shared document.</span>
+            @if ($hasFilters)
+                <strong>No documents match your filters</strong>
+                <span>Try clearing your search or category filter, or upload a new document.</span>
+            @else
+                <strong>No shared documents yet</strong>
+                <span>Upload the first shared document for your team.</span>
+            @endif
         </div>
     @else
         <div class="card">

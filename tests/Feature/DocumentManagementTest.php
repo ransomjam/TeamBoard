@@ -110,4 +110,31 @@ class DocumentManagementTest extends TestCase
             ->assertSee('Travel Expense Template')
             ->assertDontSee('IT Security Guide');
     }
+
+    public function test_document_list_empty_state_reflects_active_filters_and_displays_readable_sizes(): void
+    {
+        $employee = User::factory()->create();
+
+        $this->actingAs($employee)
+            ->get('/documents')
+            ->assertOk()
+            ->assertSee('No shared documents yet')
+            ->assertDontSee('No documents match your filters');
+
+        $this->actingAs($employee)
+            ->get('/documents?search=missing')
+            ->assertOk()
+            ->assertSee('No documents match your filters');
+
+        Document::factory()->for($employee, 'uploader')->create([
+            'title' => 'Quarterly Report',
+            'file_size' => 1_572_864,
+        ]);
+
+        $this->actingAs($employee)
+            ->get('/documents')
+            ->assertOk()
+            ->assertSee('Quarterly Report')
+            ->assertSee('1.5 MB');
+    }
 }
