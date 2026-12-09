@@ -161,4 +161,26 @@ class NoticeManagementTest extends TestCase
             ])
             ->assertSessionHasErrors(['title', 'body', 'category', 'priority', 'expires_at']);
     }
+
+    public function test_announcement_empty_state_reflects_scope_and_active_filters(): void
+    {
+        $employee = User::factory()->create();
+
+        $this->actingAs($employee)
+            ->get('/notices')
+            ->assertOk()
+            ->assertSee('No published announcements yet')
+            ->assertDontSee('No announcements match your filters');
+
+        $this->actingAs($employee)
+            ->get('/notices?scope=mine')
+            ->assertOk()
+            ->assertSee('You have not created any announcements yet')
+            ->assertDontSee('No announcements match your filters');
+
+        $this->actingAs($employee)
+            ->get('/notices?search=nonexistent')
+            ->assertOk()
+            ->assertSee('No announcements match your filters');
+    }
 }
